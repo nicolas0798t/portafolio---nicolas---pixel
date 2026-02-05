@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" />
+    <title>Mis Proyectos - Pixel Style</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: var(--pixel-border);
+            padding: 30px;
+            box-shadow: 10px 10px 0px var(--accent-purple);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 15px 15px 0px var(--neon-pink);
+        }
+
+        .project-thumb {
+            width: 100%;
+            height: 250px;
+            background: var(--bg-bone);
+            border: var(--pixel-border);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: pixelated;
+        }
+
+        .project-card h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--dark-purple);
+        }
+
+        .project-card .subtitle {
+            font-size: 12px;
+            color: var(--neon-pink);
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 40px;
+            text-decoration: none;
+            color: var(--black);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            background: var(--neon-green);
+            padding: 10px 20px;
+            border: var(--pixel-border);
+            box-shadow: 4px 4px 0px var(--black);
+        }
+
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--black);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor-header">
+        <header>
+            <div class="logo">
+                <a href="index.html">NICOLAS</a>
+            </div>
+        </header>
+    </div>
+
+    <section class="container-full" style="padding-top: 140px; padding-bottom: 80px;">
+        <a href="index.html#proyectos" class="back-btn"><i class="fa-solid fa-arrow-left"></i> VOLVER</a>
+
+        <h2 style="left:0; transform:none; display:block; text-align:left;">MIS PROYECTOS</h2>
+
+        <div class="projects-grid">
+            <!-- Proyecto MUNA MUNA -->
+            <div class="project-card">
+                <div class="project-thumb">
+                    <img src="IMAGENES/muna_muna.jpg" alt="MUNA MUNA">
+                </div>
+                <h3>MUNA MUNA</h3>
+                <span class="subtitle">"El cosmos en nuestras raíces"</span>
+                <p>MUNA: Palabra compuesta que evoca Luna - Mundo - Naturaleza y que suena a raíz indígena. Conecta la
+                    sabiduría ancestral colombiana con datos científicos de la NASA.</p>
+                <a href="https://munadev.vercel.app/" target="_blank" class="btn-style"
+                    style="display:inline-block; text-decoration:none; color:var(--black); text-align:center;">VISITAR
+                    SITIO <i class="fa-solid fa-external-link"></i></a>
+            </div>
+
+            <!-- Próximamente -->
+            <div class="project-card" style="opacity: 0.7;">
+                <div class="project-thumb">
+                    <i class="fa-solid fa-code-branch" style="font-size: 50px; color: var(--accent-purple);"></i>
+                </div>
+                <h3>Nuevos Proyectos</h3>
+                <span class="subtitle">Trabajando en algo grande</span>
+                <p>Muy pronto verás más de mis creaciones aquí. ¡Mantente conectado!</p>
+                <span class="btn-style"
+                    style="display:inline-block; text-align:center; background: #ccc; cursor: default; box-shadow: none;">PRÓXIMAMENTE</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 NICOLAS TORRES - Todos los derechos reservados</p>
+    </footer>
+</body>
+
+</html>
