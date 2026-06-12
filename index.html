@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
+        integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Portfolio - Pixel Style</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <!-- MENU ENCABEZADO -->
+    <div class="contenedor-header">
+        <header>
+            <div class="logo">
+                <a href="#">NICOLAS</a>
+            </div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#inicio" onclick="seleccionar()">INICIO</a></li>
+                    <li><a href="#sobremi" onclick="seleccionar()">SOBRE MI</a></li>
+                    <li><a href="#skills" onclick="seleccionar()">SKILLS</a></li>
+                    <li><a href="#curriculum" onclick="seleccionar()">CURRICULUM</a></li>
+                    <li><a href="#proyectos" onclick="seleccionar()">PROYECTOS</a></li>
+                    <li><a href="#contacto" onclick="seleccionar()">CONTACTO</a></li>
+                </ul>
+            </nav>
+            <div class="nav-responsive" onclick="mostrarOcultarMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </header>
+    </div>
+
+    <!-- SECCION INICIO -->
+    <section id="inicio" class="inicio">
+        <div class="contenido-banner">
+            <div class="contenedor-img">
+                <img src="IMAGENES/avatar_pixel.png" alt="Nicolas Pixel Avatar">
+            </div>
+            <div class="text-box">
+                <h1>NICOLAS TORRES BUSTILLO</h1>
+                <h2>Ingeniero de sistemas - En proceso</h2>
+                <div class="redes">
+                    <!-- iconos y enlaces-->
+                    <a target="_blank" href="https://www.facebook.com/profile.php?id=61559050406025"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+
+                    <a target="_blank" href="https://wa.me/573233975098"><i class="fa-brands fa-whatsapp"></i></a>
+
+                    <a target="_blank" href="https://github.com/settings/security"><i
+                            class="fa-brands fa-github"></i></a>
+
+                    <a target="_blank"
+                        href="https://www.intagram.com/torresbustillonicolas/?igsh=YzljYTk1ODg3Zg%3D%3D"><i
+                            class="fa-brands fa-instagram"></i></a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECCION SOBRE MI -->
+    <section id="sobremi" class="sobremi">
+        <div class="contenido-seccion">
+            <h2>Sobre Mí</h2>
+            <p><span>Hola, soy Nicolas torres.</span> Hola.</p>
+
+            <div class="fila">
+                <!-- datos personales -->
+                <div class="col">
+                    <h3>Datos Personales</h3>
+                    <ul>
+                        <li>
+                            <strong>Cumpleaños</strong>
+                            17-08-2006
+                        </li>
+                        <li>
+                            <strong>Teléfono</strong>
+                            323 3975098
+                        </li>
+                        <li>
+                            <strong>Email</strong>
+                            torrrrnicolas@gmail.com
+                        </li>
+
+                        <li>
+                            <strong>Dirección</strong>
+                            sector 11 de noviembre, olaya (cartagena)
+                        </li>
+                        <li>
+                            <strong>Desarrollador web</strong>
+                            <span>FREELANCE</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- intereses -->
+                <div class="col">
+                    <h3>Intereses</h3>
+                    <div class="contenedor-intereses">
+                        <a class="interes" href="juegos.html">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>JUEGOS</span>
+                        </a>
+                        <a class="interes" href="musica.html">
+                            <i class="fa-solid fa-headphones"></i>
+                            <span>MUSICA</span>
+                        </a>
+                        <a class="interes" href="viajar.html">
+                            <i class="fa-solid fa-plane"></i>
+                            <span>VIAJAR</span>
+                        </a>
+
+                        <a class="interes" href="libros.html">
+                            <i class="fa-solid fa-book"></i>
+                            <span>LIBROS</span>
+                        </a>
+                        <a class="interes" href="autos.html">
+                            <i class="fa-solid fa-car"></i>
+                            <span>AUTOS</span>
+                        </a>
+                        <a class="interes" href="fotos.html">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>FOTOS</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="download-buttons" style="display:flex; gap: 20px; flex-wrap: wrap; justify-content:center;">
+                <a href="cv-nicolas-torres-1.pdf" download="NICOLAS TORRES BUSTILLO (1).pdf" class="btn-style">Descargar CV 1</a>
+                <a href="cv-nicolas-torres-2.pdf" download="CV Nicolás Torres Bustillo.pdf" class="btn-style">Descargar CV 2</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCION SKILLS -->
+    <section class="skills" id="skills">
+        <div class="contenido-seccion">
+            <h2>Skills</h2>
+            <div class="grid-skills">
+                <!-- Columna 1 -->
+                <div class="col-skills">
+                    <div class="skill">
+                        <div class="skill-label"><span>HTML & CSS</span><span>70%</span></div>
+                        <div class="barra-skill">
+                            <div class="progreso"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-label"><span>Python</span><span>98%</span></div>
+                        <div class="barra-skill">
+                            <div class="progreso"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-label"><span>Manejo de IA</span><span>81%</span></div>
+                        <div class="barra-skill">
+                            <div class="progreso"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 2 -->
+                <div class="col-skills">
+                    <div class="skill">
+                        <div class="skill-label"><span>Comunicación</span><span>80%</span></div>
+                        <div class="barra-skill">
+                            <div class="progreso"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-label"><span>Trabajo en Equipo</span><span>70%</span></div>
+                        <div class="barra-skill">
+                            <div class="progreso"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-label"><span>Creatividad</span><span>99%</span></div>
+                        <div class="barra-skill">
+                            <div class="progreso"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- SECCION CURRICULUM -->
+    <section id="curriculum" class="curriculum">
+        <div class="contenido-seccion">
+            <h2>Curriculum</h2>
+            <div class="grid-curriculum">
+                <div class="col">
+                    <h3>Educación</h3>
+                    <div class="item">
+                        <h4>Ingeniería de Sistemas</h4>
+                        <span class="casa">Universidad de Cartagena</span>
+                        <span class="fecha">2024 - Presente</span>
+                        <p>Actualmente cursando la carrera con enfoque en desarrollo de software, tecnologías web, fundamentos de programación, bases de datos y resolución de problemas. Ampliando conocimientos mediante proyectos académicos y autoaprendizaje.</p>
+                    </div>
+                    <div class="item">
+                        <h4>Programación de Software</h4>
+                        <span class="casa">SENA - Servicio Nacional de Aprendizaje</span>
+                        <span class="fecha">2025 - Presente</span>
+                        <p>Formación en desarrollo de software, lógica de programación, diseño de aplicaciones y herramientas modernas de desarrollo. Ganando experiencia práctica en la creación de soluciones digitales y fortaleciendo habilidades técnicas.</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <h3>Experiencia</h3>
+                    <div class="item">
+                        <h4>Desarrollador de Portafolio Personal</h4>
+                        <span class="casa">Proyecto Independiente</span>
+                        <span class="fecha">2025 - Presente</span>
+                        <p>Diseñé y desarrollé un sitio web personal usando HTML, CSS y JavaScript para exhibir proyectos, habilidades y crecimiento profesional. Me enfoqué en diseño responsivo, experiencia de usuario y buenas prácticas de desarrollo web.</p>
+                    </div>
+                    <div class="item">
+                        <h4>Proyectos de Desarrollo Web</h4>
+                        <span class="casa">Proyectos Académicos y Personales</span>
+                        <span class="fecha">2024 - Presente</span>
+                        <p>Desarrollé proyectos web aplicando tecnologías front-end y principios de ingeniería de software. Apliqué conceptos de programación, técnicas de depuración y resolución de problemas para crear aplicaciones funcionales y fáciles de usar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCION PROYECTOS -->
+    <section id="proyectos" class="portfolio">
+        <div class="contenido-seccion">
+            <h2>PROYECTOS</h2>
+            <div class="galeria">
+                <div class="proyecto-main-card">
+                    <div class="pixel-box">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <h3>Mis Creaciones</h3>
+                        <p>Haz clic para explorar mi galería de proyectos desarrollados.</p>
+                        <a href="proyectos.html" class="btn-style">VER PROYECTOS <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECCION CONTACTO -->
+    <section id="contacto" class="contacto">
+        <div class="contenido-seccion">
+            <h2>CONTACTO</h2>
+            <div class="fila">
+                <!-- Formulario -->
+                <div class="form-container">
+                    <form action="https://formspree.io/f/xlgwrodk" method="POST">
+                        <input type="text" name="nombre" placeholder="Tú Nombre" required>
+                        <input type="text" name="telefono" placeholder="Número telefónico" required>
+                        <input type="email" name="correo" placeholder="Dirección de correo" required>
+                        <input type="text" name="tema" placeholder="Tema" required>
+                        <textarea name="mensaje" cols="30" rows="10" placeholder="Mensaje" required></textarea>
+                        <button type="submit">
+                            Enviar Mensaje <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info -->
+                <div class="info-container">
+                    <div class="info">
+                        <ul>
+                            <li>
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Olaya sector 11 de noviembre</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-mobile-screen"></i>
+                                <span>Llamanos: 3233975098</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Email: Torrrrnicolas@gmail.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <a href="#inicio" class="arriba">
+            <i class="fa-solid fa-angles-up"></i>
+        </a>
+        <div class="redes">
+            <!-- iconos y enlaces-->
+            <a target="_blank" href="https://www.facebook.com/profile.php?id=61559050406025"><i
+                    class="fa-brands fa-facebook-f"></i></a>
+
+            <a target="_blank" href="https://wa.me/573233975098"><i class="fa-brands fa-whatsapp"></i></a>
+
+            <a target="_blank" href="https://github.com/settings/security"><i class="fa-brands fa-github"></i></a>
+
+            <a target="_blank" href="https://www.intagram.com/torresbustillonicolas/?igsh=YzljYTk1ODg3Zg%3D%3D"><i
+                    class="fa-brands fa-instagram"></i></a>
+
+        </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
