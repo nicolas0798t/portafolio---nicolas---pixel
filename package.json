@@ -1,0 +1,11 @@
+{
+  "name": "portafolio-nicolas-pixel",
+  "version": "1.0.0",
+  "description": "Portafolio personal de Nicolas Torres - Estilo Pixel",
+  "scripts": {
+    "start": "npx live-server --port=5500"
+  },
+  "keywords": ["portafolio", "pixel", "nicolas"],
+  "author": "Nicolas Torres Bustillo",
+  "license": "MIT"
+}

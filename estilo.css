@@ -39,6 +39,7 @@ body::after {
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -68,7 +69,7 @@ body::before {
 .container-full {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 clamp(16px, 4vw, 40px);
 }
 
 /* MENU FIX & SPACING */
@@ -88,7 +89,8 @@ body::before {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
+    padding: 20px clamp(16px, 4vw, 40px);
+    position: relative;
 }
 
 .contenedor-header header .logo a {
@@ -121,24 +123,42 @@ body::before {
     transform: translate(-2px, -2px);
 }
 
+/* BOTÓN MENÚ MÓVIL (oculto en escritorio) */
+.nav-responsive {
+    display: none;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--dark-purple);
+    background: var(--neon-green);
+    border: 3px solid var(--black);
+    padding: 10px 12px;
+    box-shadow: 4px 4px 0px var(--black);
+}
+
+.nav-responsive:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--black);
+}
+
 /* HERO SECTION (INICIO) */
 .inicio {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 120px 20px 60px;
+    padding: 120px clamp(16px, 4vw, 20px) 60px;
 }
 
 .inicio .contenido-banner {
     background: var(--white);
     border: var(--pixel-border);
-    padding: 60px;
+    padding: clamp(24px, 5vw, 60px);
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 60px;
+    gap: clamp(24px, 5vw, 60px);
     max-width: 1000px;
+    width: 100%;
     box-shadow: 20px 20px 0px var(--accent-purple);
     position: relative;
     animation: floatVertical 6s ease-in-out infinite;
@@ -159,8 +179,8 @@ body::before {
 /* Profile Image Spacing */
 .inicio .contenido-banner .contenedor-img {
     flex-shrink: 0;
-    width: 300px;
-    height: 300px;
+    width: clamp(180px, 50vw, 300px);
+    height: clamp(180px, 50vw, 300px);
     border: var(--pixel-border);
     background: var(--bg-bone);
     padding: 15px;
@@ -181,14 +201,15 @@ body::before {
 
 .inicio .contenido-banner h1 {
     font-family: 'Press Start 2P', cursive;
-    font-size: 32px;
+    font-size: clamp(18px, 5vw, 32px);
     color: var(--dark-purple);
     margin-bottom: 20px;
-    line-height: 1.2;
+    line-height: 1.4;
+    overflow-wrap: break-word;
 }
 
 .inicio .contenido-banner h2 {
-    font-size: 16px;
+    font-size: clamp(12px, 3vw, 16px);
     background: var(--neon-green);
     display: inline-block;
     padding: 8px 15px;
@@ -233,8 +254,9 @@ body::before {
 .pixel-box {
     background: var(--white);
     border: var(--pixel-border);
-    padding: 60px;
+    padding: clamp(28px, 5vw, 60px);
     text-align: center;
+    width: 100%;
     max-width: 600px;
     box-shadow: 15px 15px 0px var(--neon-pink);
     transition: 0.3s;
@@ -246,34 +268,128 @@ body::before {
 }
 
 .pixel-box i {
-    font-size: 60px;
+    font-size: clamp(40px, 8vw, 60px);
     color: var(--dark-purple);
     margin-bottom: 20px;
 }
 
 .pixel-box h3 {
     font-family: 'Press Start 2P', cursive;
-    font-size: 20px;
+    font-size: clamp(15px, 3.5vw, 20px);
     margin-bottom: 20px;
+    line-height: 1.5;
 }
 
 .pixel-box p {
-    font-size: 16px;
+    font-size: clamp(14px, 2.5vw, 16px);
     margin-bottom: 30px;
 }
 
-.pixel-box .btn-style {
+/* BOTÓN TIPO PIXEL (enlaces) */
+.btn-style {
     display: inline-block;
     text-decoration: none;
     color: var(--black);
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(10px, 2.2vw, 12px);
+    line-height: 1.5;
+    background: var(--neon-green);
+    border: var(--pixel-border);
+    padding: 15px 25px;
+    box-shadow: 6px 6px 0px var(--black);
+    transition: 0.1s;
+}
+
+.btn-style:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0px var(--black);
+}
+
+/* MODAL SELECTOR DE IDIOMA DEL CV */
+.cv-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(26, 26, 26, 0.75);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.cv-modal.activo {
+    display: flex;
+}
+
+.cv-modal-box {
+    background: var(--white);
+    border: var(--pixel-border);
+    box-shadow: var(--pixel-shadow);
+    padding: clamp(28px, 5vw, 50px);
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    position: relative;
+}
+
+.cv-modal-box h3 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(14px, 3.5vw, 18px);
+    color: var(--dark-purple);
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.cv-modal-box p {
+    font-size: clamp(13px, 2.5vw, 15px);
+    margin-bottom: 30px;
+}
+
+.cv-opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.cv-opciones .btn-style {
+    width: 100%;
+    text-align: center;
+    padding: 16px 10px;
+    /* Silkscreen sí incluye Ñ y tildes, Press Start 2P no */
+    font-family: 'Silkscreen', cursive;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.cv-opciones .btn-style:last-child {
+    background: var(--accent-purple);
+    color: var(--white);
+}
+
+.cv-modal-cerrar {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    background: var(--neon-pink);
+    color: var(--white);
+    border: var(--pixel-border);
+    box-shadow: 4px 4px 0px var(--black);
+    padding: 8px 12px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.cv-modal-cerrar::after {
+    content: none;
 }
 
 /* SECTION TITLES */
 section h2 {
     font-family: 'Press Start 2P', cursive;
-    font-size: 36px;
+    font-size: clamp(20px, 5vw, 36px);
     text-align: center;
-    margin-bottom: 80px;
+    margin-bottom: clamp(45px, 8vw, 80px);
+    max-width: 100%;
     color: var(--dark-purple);
     position: relative;
     display: inline-block;
@@ -298,35 +414,42 @@ section h2::after {
 .curriculum,
 .portfolio,
 .contacto {
-    padding: 140px 0;
+    padding: clamp(70px, 12vw, 140px) 0;
     /* More breathing room */
     max-width: var(--max-width);
     margin: 0 auto;
     width: 100%;
 }
 
-/* SOBRE MI - GRID SYSTEM */
-.sobremi .contenido-seccion {
+/* Padding lateral común a todas las secciones */
+.contenido-seccion {
     max-width: var(--max-width);
     margin: auto;
-    padding: 0 40px;
+    padding: 0 clamp(16px, 4vw, 40px);
 }
 
+/* SOBRE MI - GRID SYSTEM */
 .sobremi .intro-text {
-    font-size: 18px;
+    font-size: clamp(14px, 2.5vw, 18px);
     background: var(--white);
-    padding: 60px;
+    padding: clamp(28px, 5vw, 60px);
     border: var(--pixel-border);
     box-shadow: 15px 15px 0px var(--accent-purple);
-    margin-bottom: 80px;
+    margin-bottom: clamp(45px, 7vw, 80px);
     position: relative;
+    text-align: justify;
+}
+
+.sobremi .intro-text span {
+    color: var(--dark-purple);
+    font-weight: 700;
 }
 
 .sobremi .intro-text::before {
     content: "INFO";
     position: absolute;
     top: -20px;
-    left: 40px;
+    left: clamp(16px, 4vw, 40px);
     background: var(--neon-pink);
     color: white;
     padding: 5px 15px;
@@ -339,12 +462,12 @@ section h2::after {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     /* Better balance */
-    gap: 80px;
+    gap: clamp(40px, 6vw, 80px);
 }
 
 .sobremi .col h3 {
     font-family: 'Press Start 2P', cursive;
-    font-size: 20px;
+    font-size: clamp(15px, 3.5vw, 20px);
     margin-bottom: 30px;
 }
 
@@ -367,16 +490,26 @@ section h2::after {
 /* INTEREST GRID */
 .contenedor-intereses {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 20px);
 }
 
 .interes {
     border: var(--pixel-border);
     background: var(--white);
-    padding: 20px;
+    padding: clamp(12px, 2.5vw, 20px);
     text-align: center;
     transition: 0.2s;
+}
+
+.interes i {
+    font-size: clamp(18px, 4vw, 24px);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.interes span {
+    font-size: clamp(10px, 2.2vw, 13px);
 }
 
 .interes:hover {
@@ -387,17 +520,11 @@ section h2::after {
 }
 
 /* SKILLS - TWO COLUMNS */
-.skills .contenido-seccion {
-    max-width: var(--max-width);
-    margin: auto;
-    padding: 0 40px;
-}
-
 .skills .grid-skills {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
     /* Pro responsive grid */
-    gap: 80px;
+    gap: clamp(30px, 6vw, 80px);
 }
 
 .skills .skill {
@@ -430,23 +557,29 @@ section h2::after {
 /* CURRICULUM - TIMELINE STYLE */
 .curriculum .grid-curriculum {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    padding: 0 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(40px, 7vw, 100px);
 }
 
 .curriculum .item {
     background: var(--white);
     border: var(--pixel-border);
-    padding: 40px;
-    margin-bottom: 40px;
+    padding: clamp(24px, 4vw, 40px);
+    margin-bottom: clamp(24px, 4vw, 40px);
     position: relative;
     box-shadow: 10px 10px 0px var(--accent-purple);
 }
 
+.curriculum .col h3 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(15px, 3.5vw, 20px);
+    margin-bottom: 30px;
+}
+
 .curriculum .item h4 {
     font-family: 'Press Start 2P', cursive;
-    font-size: 14px;
+    font-size: clamp(12px, 3vw, 14px);
+    line-height: 1.5;
     margin-bottom: 15px;
     color: var(--dark-purple);
 }
@@ -472,21 +605,20 @@ section h2::after {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 350px;
     /* Stronger info sidebar */
-    gap: 80px;
-    padding: 0 40px;
+    gap: clamp(40px, 6vw, 80px);
 }
 
 .form-container {
     background: var(--white);
     border: var(--pixel-border);
-    padding: 50px;
+    padding: clamp(24px, 4vw, 50px);
     box-shadow: 15px 15px 0px var(--neon-green);
 }
 
 .info-container {
     background: var(--dark-purple);
     color: white;
-    padding: 50px;
+    padding: clamp(24px, 4vw, 50px);
     border: var(--pixel-border);
     box-shadow: 15px 15px 0px var(--neon-pink);
 }
@@ -608,7 +740,6 @@ footer {
     .inicio .contenido-banner {
         flex-direction: column;
         text-align: center;
-        padding: 40px;
     }
 
     .inicio .contenido-banner .text-box {
@@ -623,6 +754,212 @@ footer {
     .skills .grid-skills,
     .curriculum .grid-curriculum,
     .contacto .fila {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* El nav completo ya no cabe: pasa a menú desplegable */
+    .contenedor-header header nav ul li a {
+        font-size: 12px;
+        padding: 10px;
+    }
+}
+
+/* TABLET Y MÓVIL: MENÚ HAMBURGUESA */
+@media screen and (max-width: 900px) {
+    .nav-responsive {
+        display: block;
+    }
+
+    .contenedor-header header {
+        padding: 14px clamp(16px, 4vw, 40px);
+    }
+
+    .contenedor-header header nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        border-bottom: var(--pixel-border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    .contenedor-header header nav.responsive {
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .contenedor-header header nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 20px 20px;
+    }
+
+    .contenedor-header header nav ul li a {
+        display: block;
+        padding: 16px 10px;
+        font-size: 14px;
+        border: none;
+        border-bottom: 2px dashed var(--accent-purple);
+    }
+
+    .contenedor-header header nav ul li:last-child a {
+        border-bottom: none;
+    }
+
+    .contenedor-header header nav ul li a:hover {
+        border: none;
+        box-shadow: none;
+        transform: none;
+        border-bottom: 2px dashed var(--accent-purple);
+    }
+}
+
+/* MÓVIL */
+@media screen and (max-width: 768px) {
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    /* Sombras pixeladas más discretas para que no desborden */
+    .inicio .contenido-banner {
+        box-shadow: 10px 10px 0px var(--accent-purple);
+        animation: none;
+        /* evita saltos de layout en pantallas pequeñas */
+    }
+
+    .inicio .contenido-banner .contenedor-img {
+        box-shadow: 6px 6px 0px var(--neon-green);
+        margin: 0 auto;
+    }
+
+    .sobremi .intro-text,
+    .form-container,
+    .info-container,
+    .curriculum .item {
+        box-shadow: 8px 8px 0px var(--accent-purple);
+    }
+
+    .info-container {
+        box-shadow: 8px 8px 0px var(--neon-pink);
+    }
+
+    .form-container {
+        box-shadow: 8px 8px 0px var(--neon-green);
+    }
+
+    .pixel-box {
+        box-shadow: 8px 8px 0px var(--neon-pink);
+    }
+
+    .pixel-box:hover,
+    .interes:hover,
+    .btn-style:hover,
+    button:hover {
+        transform: none;
+    }
+
+    /* Datos personales: etiqueta arriba, valor abajo */
+    .sobremi ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        word-break: break-word;
+    }
+
+    .sobremi ul li strong {
+        min-width: 0;
+        margin-right: 0;
+        font-size: 13px;
+    }
+
+    .info-container ul li {
+        gap: 15px;
+        margin-bottom: 25px;
+        align-items: center;
+    }
+
+    .info-container i {
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    input,
+    textarea {
+        padding: 14px;
+        margin-bottom: 18px;
+    }
+
+    textarea {
+        min-height: 140px;
+        height: auto;
+    }
+
+    button {
+        width: 100%;
+        padding: 18px 20px;
+        box-shadow: 6px 6px 0px var(--black);
+    }
+
+    .btn-style {
+        width: 100%;
+        text-align: center;
+        padding: 16px 12px;
+    }
+
+    .cv-opciones {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv-modal-cerrar {
+        top: -16px;
+        right: -6px;
+        width: auto;
+        padding: 8px 11px;
+    }
+
+    footer {
+        padding: 40px 0;
+    }
+}
+
+/* MÓVIL PEQUEÑO */
+@media screen and (max-width: 480px) {
+    .contenedor-header header .logo a {
+        font-size: 16px;
+    }
+
+    .contenedor-intereses {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inicio {
+        padding: 100px 16px 50px;
+    }
+
+    .inicio .redes {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .inicio .redes a {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .skills .skill-label {
+        font-size: 10px;
+        gap: 10px;
+    }
+
+    .barra-skill {
+        height: 28px;
+    }
+
+    .sobremi .intro-text {
+        font-size: 15px;
     }
 }

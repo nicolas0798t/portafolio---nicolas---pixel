@@ -13,7 +13,6 @@
         integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <title>Portfolio - Pixel Style</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="estilo.css">
 </head>
 
@@ -60,7 +59,7 @@
                             class="fa-brands fa-github"></i></a>
 
                     <a target="_blank"
-                        href="https://www.intagram.com/torresbustillonicolas/?igsh=YzljYTk1ODg3Zg%3D%3D"><i
+                        href="https://www.instagram.com/torresbustillonicolas/?igsh=YzljYTk1ODg3Zg%3D%3D"><i
                             class="fa-brands fa-instagram"></i></a>
 
                 </div>
@@ -71,7 +70,11 @@
     <section id="sobremi" class="sobremi">
         <div class="contenido-seccion">
             <h2>Sobre Mí</h2>
-            <p><span>Hola, soy Nicolas torres.</span> Hola.</p>
+            <p class="intro-text"><span>Hola, soy Nicolas Torres Bustillo.</span> Estudiante de Ingeniería de Sistemas,
+                apasionado por el aprendizaje continuo y la adquisición de nuevos conocimientos y tecnologías. Cuento con
+                conocimientos en programación, desarrollo de software y herramientas informáticas, así como habilidades
+                para la resolución de problemas, el trabajo en equipo y la adaptación a nuevos desafíos. Me caracterizo
+                por ser una persona responsable, productiva y comprometida con mi crecimiento profesional.</p>
 
             <div class="fila">
                 <!-- datos personales -->
@@ -135,10 +138,31 @@
                     </div>
                 </div>
             </div>
-            <button id="downloadButton">
+            <button id="downloadButton" type="button">
                 Descargar CV <i class="fa-solid fa-download"></i>
                 <span class="overlay"></span>
             </button>
+
+            <!-- Selector de idioma del CV -->
+            <div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitulo"
+                aria-hidden="true">
+                <div class="cv-modal-box">
+                    <button class="cv-modal-cerrar" type="button" id="cvModalCerrar" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <h3 id="cvModalTitulo">Elige el idioma</h3>
+                    <p>Selecciona la versión de mi hoja de vida que quieres descargar.</p>
+                    <div class="cv-opciones">
+                        <a class="btn-style" href="CV/Nicolas_Torres_CV_ES.pdf"
+                            download="Nicolas_Torres_CV_Espanol.pdf">
+                            ESPAÑOL <i class="fa-solid fa-download"></i>
+                        </a>
+                        <a class="btn-style" href="CV/Nicolas_Torres_CV_EN.pdf" download="Nicolas_Torres_CV_English.pdf">
+                            ENGLISH <i class="fa-solid fa-download"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -192,7 +216,6 @@
                 </div>
             </div>
         </div>
-        </div>
     </section>
 
     <!-- SECCION CURRICULUM -->
@@ -203,40 +226,51 @@
                 <div class="col">
                     <h3>Educación</h3>
                     <div class="item">
-                        <h4>Arte y Multimedia</h4>
-                        <span class="casa">Universidad de Oxford</span>
-                        <span class="fecha">2005 - 2008</span>
-                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis, cumque repellat, tempora
-                            recusandae aliquam nemo esse natus impedit, nostrum temporibus veritatis eaque soluta
-                            aperiam id repudiandae fugiat deserunt!</p>
+                        <h4>Ingeniería de Sistemas</h4>
+                        <span class="casa">Universidad Abierta y a Distancia</span>
+                        <span class="fecha">En curso</span>
+                        <p>Formación profesional en ingeniería de sistemas en Cartagena de Indias, Bolívar. Enfocado en
+                            el desarrollo de software y las tecnologías de la información.</p>
                     </div>
                     <div class="item">
-                        <h4>Arte y Multimedia</h4>
-                        <span class="casa">Universidad de Oxford</span>
-                        <span class="fecha">2005 - 2008</span>
-                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis, cumque repellat, tempora
-                            recusandae aliquam nemo esse natus impedit, nostrum temporibus veritatis eaque soluta
-                            aperiam id repudiandae fugiat deserunt!</p>
+                        <h4>Programación de Software</h4>
+                        <span class="casa">Servicio Nacional de Aprendizaje (SENA)</span>
+                        <span class="fecha">En curso</span>
+                        <p>Formación técnica en programación de software en Cartagena de Indias, Bolívar, con énfasis en
+                            el dominio de herramientas informáticas y tecnológicas.</p>
+                    </div>
+                    <div class="item">
+                        <h4>Idiomas</h4>
+                        <span class="casa">Español / Inglés</span>
+                        <span class="fecha">Inglés B2</span>
+                        <p>Español como idioma nativo e inglés en nivel B2 (intermedio avanzado).</p>
                     </div>
                 </div>
 
                 <div class="col">
                     <h3>Experiencia</h3>
                     <div class="item">
-                        <h4>Front Developer</h4>
-                        <span class="casa">Nombre de Compañía</span>
-                        <span class="fecha">2005 - 2008</span>
-                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis, cumque repellat, tempora
-                            recusandae aliquam nemo esse natus impedit, nostrum temporibus veritatis eaque soluta
-                            aperiam id repudiandae fugiat deserunt!</p>
+                        <h4>Estudiante en Prácticas</h4>
+                        <span class="casa">Formación y proyectos académicos</span>
+                        <span class="fecha">Actualidad</span>
+                        <p>Experiencia académica en programación y habilidades informáticas, con participación en
+                            proyectos educativos. Comprometido con el aprendizaje continuo y el desarrollo de habilidades
+                            técnicas y profesionales.</p>
                     </div>
                     <div class="item">
-                        <h4>Front Developer</h4>
-                        <span class="casa">Nombre de Compañía</span>
-                        <span class="fecha">2005 - 2008</span>
-                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quis, cumque repellat, tempora
-                            recusandae aliquam nemo esse natus impedit, nostrum temporibus veritatis eaque soluta
-                            aperiam id repudiandae fugiat deserunt!</p>
+                        <h4>Desarrollo Web - MUNA MUNA</h4>
+                        <span class="casa">Proyecto propio</span>
+                        <span class="fecha">Actualidad</span>
+                        <p>Desarrollo de un sitio web que conecta la sabiduría ancestral colombiana con datos
+                            científicos de la NASA. Puedes verlo en la sección de proyectos.</p>
+                    </div>
+                    <div class="item">
+                        <h4>Aptitudes</h4>
+                        <span class="casa">Habilidades profesionales</span>
+                        <span class="fecha">Perfil</span>
+                        <p>Pensamiento analítico y resolución de problemas, comunicación asertiva, trabajo en equipo,
+                            gestión eficiente del tiempo y capacidad para trabajar bajo presión cumpliendo los plazos.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -318,10 +352,9 @@
 
             <a target="_blank" href="https://github.com/settings/security"><i class="fa-brands fa-github"></i></a>
 
-            <a target="_blank" href="https://www.intagram.com/torresbustillonicolas/?igsh=YzljYTk1ODg3Zg%3D%3D"><i
+            <a target="_blank" href="https://www.instagram.com/torresbustillonicolas/?igsh=YzljYTk1ODg3Zg%3D%3D"><i
                     class="fa-brands fa-instagram"></i></a>
 
-        </div>
         </div>
     </footer>
 
